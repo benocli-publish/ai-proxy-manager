@@ -7,13 +7,24 @@
 
 在 [Releases](../../releases) 页面下载最新的：
 
-**当前版本：0.2.1-beta.8**。请使用这个版本，不要下载旧版本。
+**当前版本：0.2.1-beta.9**。请使用这个版本，不要下载旧版本。
 
 | 文件 | 用途 |
 |---|---|
-| `AI-URL-Router-0.2.1-beta.8-patch.zip` | **补丁包（约 1.2 MB，含 koffi 原生扫描模块）**：日常更新只下载这个 |
-| `AI-URL-Router-0.2.1-beta.8-win-x64.zip` | 完整包（382.9 MB），含浏览器与内核；首次安装或随包浏览器/内核升级时用 |
+| `AI-URL-Router-0.2.1-beta.9-patch.zip` | **补丁包（约 1.2 MB，含 koffi 原生扫描模块）**：日常更新只下载这个 |
+| `AI-URL-Router-0.2.1-beta.9-win-x64.zip` | 完整包（382.9 MB），含浏览器与内核；首次安装或随包浏览器/内核升级时用 |
 | `*.sha256` | 校验和，可用 `certutil -hashfile <文件> SHA256` 比对 |
+
+### 0.2.1-beta.9 变化
+
+- **修复 Codex 显示 `Automatic updates are unavailable right now`（`missing packaged Windows update configuration`）**：
+  - 根因：此前从本应用启动 Codex 时直接运行 `WindowsApps\OpenAI.Codex_...\app\ChatGPT.exe`，进程丢失了微软应用商店（MSIX）包标识；Codex 自带的更新器需要包标识，初始化因此失败（同时数据目录也落到未打包路径）。
+  - 修复：启动 Codex 时改用它的微软应用商店应用执行别名（`%LOCALAPPDATA%\Microsoft\WindowsApps\chatgpt-desktop.exe`）激活同一个程序，保留包标识；该方式仍继承代理环境变量并接受 `--proxy-server` 参数，不会影响住宅代理注入。
+  - 验证：经新方式启动后所有 Codex 进程都有包标识 `OpenAI.Codex_26.1215.2850.0_x64__2p2nqsd0c76g0`，日志 `enableUpdater=true` 且不再出现 `missing packaged...` 错误；Codex 子进程的 TCP 连接全部走到 `127.0.0.1:17899`，没有直连。
+  - 如果更新前已经在运行旧方式启动的 Codex，请完全退出 Codex 后从本应用重新启动一次，新的启动方式才会生效。
+- **Windows 应用商店自动更新策略**：本机此前存在 `HKLM\SOFTWARE\Policies\Microsoft\WindowsStore\AutoDownload=2`（全局关闭所有 Store 应用自动更新），现已删除（恢复商店自动更新）。本应用代码本身不修改该策略。
+- **保留 beta.8 的全部改动**：自动清杀改用 Win32 原生扫描（0.5 秒轮询、约 30 ms/次）、桌面软件界面引导与说明、安全测试手册与可复用脚本。
+- **验证**：自测 **78/78 通过**；D 盘实例已更新到 beta.9，闸门 OK，自动清杀 armed；由新方式重新启动的 Codex 已启用更新器且流量全部经代理。
 
 ### 0.2.1-beta.8 变化
 
