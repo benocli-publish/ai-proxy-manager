@@ -7,12 +7,12 @@
 
 在 [Releases](../../releases) 页面下载最新的：
 
-**当前版本：0.2.1-beta.14**。本仓库只保留当前最新版 Release，旧版本不再提供下载。
+**当前版本：0.2.1-beta.15**。本仓库只保留当前最新版 Release，旧版本不再提供下载。
 
 | 文件 | 用途 |
 |---|---|
-| `AI-URL-Router-0.2.1-beta.14-patch.zip` | **补丁包（约 1.2 MB，含 koffi 原生扫描模块）**：日常更新只下载这个 |
-| `AI-URL-Router-0.2.1-beta.14-win-x64.zip` | 完整包（382.9 MB），含浏览器与内核；首次安装或随包浏览器/内核升级时用 |
+| `AI-URL-Router-0.2.1-beta.15-patch.zip` | **补丁包（约 1.2 MB，含 koffi 原生扫描模块）**：日常更新只下载这个 |
+| `AI-URL-Router-0.2.1-beta.15-win-x64.zip` | 完整包（382.9 MB），含浏览器与内核；首次安装或随包浏览器/内核升级时用 |
 | `*.sha256` | 校验和，可用 `certutil -hashfile <文件> SHA256` 比对 |
 
 ## 当前版本功能
