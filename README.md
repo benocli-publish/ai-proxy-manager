@@ -7,12 +7,12 @@
 
 在 [Releases](../../releases) 页面下载最新的：
 
-**当前版本：0.2.1-beta.20**。本仓库只保留当前最新版 Release，旧版本不再提供下载。
+**当前版本：0.2.1-beta.21**。本仓库只保留当前最新版 Release，旧版本不再提供下载。
 
 | 文件 | 用途 |
 |---|---|
-| `AI-URL-Router-0.2.1-beta.20-patch.zip` | **补丁包（约 1.3 MB，含 koffi 原生扫描模块）**：日常更新只下载这个 |
-| `AI-URL-Router-0.2.1-beta.20-win-x64.zip` | 完整包（383.0 MB），含浏览器与内核；首次安装或随包浏览器/内核升级时用 |
+| `AI-URL-Router-0.2.1-beta.21-patch.zip` | **补丁包（约 1.3 MB，含 koffi 原生扫描模块）**：日常更新只下载这个 |
+| `AI-URL-Router-0.2.1-beta.21-win-x64.zip` | 完整包（383.0 MB），含浏览器与内核；首次安装或随包浏览器/内核升级时用 |
 | `*.sha256` | 校验和，可用 `certutil -hashfile <文件> SHA256` 比对 |
 
 ## 当前版本功能
@@ -24,7 +24,7 @@
 - **AI 浏览器**：内置独立 Chrome（`AI-Browser.exe`），独立配置与 Cookie，禁用非代理 WebRTC UDP；优雅关闭不弹崩溃恢复提示。
 - **Codex / Antigravity / Gemini 桌面软件**：
   - Codex / Antigravity / Gemini 从本应用启动会先过闸门，再注入 `--proxy-server` 与代理环境变量（启动前执行新鲜进程扫描）。所有受管软件统一以**中等完整性令牌**启动（Codex 通过微软应用商店应用入口 / MSIX 别名；Antigravity、隔离 Chrome、Gemini 不再继承管理员权限）：Codex 不再因自我脱权丢掉代理环境变量，主进程、`NodeService` 与 `codex.exe` 全部走代理且保留包标识与自身更新检查；Gemini 的「检查更新」改走用户级 GoogleUpdater，修复了此前的检查失败。
-  - **Antigravity 插件参数**：默认带 `--remote-debugging-port=0`，兼容 Obsidian Prism 等通过 CDP 注入界面的插件；其他插件需要的额外启动参数/环境变量写到 `data\antigravity-launch.json` 的 `extraArgs` / `extraEnv`（升级不覆盖），`noCdp: true` 或环境变量 `ANTIGRAVITY_NO_CDP=1` 可关闭调试端口。详见 [antigravity-plugins.md](antigravity-plugins.md)。
+  - **Antigravity 插件扩展**：「总览 → 桌面软件」下新增「Antigravity 插件扩展（CDP 调试端口）」开关（默认开启，兼容 Obsidian Prism 等通过 CDP 注入界面的插件；关闭则不带 `--remote-debugging-port=0`），以及「插件扩展说明」「编辑扩展配置」按钮。其他插件需要的额外启动参数/环境变量写到 `data\antigravity-launch.json` 的 `extraArgs` / `extraEnv`（升级不覆盖）；`noCdp: true` 或环境变量 `ANTIGRAVITY_NO_CDP=1` 可关闭调试端口。详见 [antigravity-plugins.md](antigravity-plugins.md)。
   - **Gemini 桌面版（可选，默认关闭）**：需管理员权限并阅读确认风险说明后开启独立进程 TUN 边车（仅绑定 `198.19.250.1/30` 且禁用全局 DNS 劫持，避免与 Clash Fake-IP 网段冲突）配合 `Preferences.proxy` 写入/还原；随应用停止、卸载或崩溃自动关闭 Gemini 防止直连。
   - **AI 软件开机自启管理**：支持检测并一键关闭 Antigravity / Codex / Gemini 的开机自启。
 - **自动清杀模式（默认关，可在总览开启）**：
@@ -38,7 +38,7 @@
   - 确认更新后立即显示应用内动画遮罩，并由独立置顶进度窗展示实时阶段、跑马灯动画与耗时；更新成功转绿并自动启动新版本，失败则转红弹窗显示具体错误与日志路径（不再静默消失），同时持久化 `data/updates/last-result.json` 在下次启动时提醒。
   - 发现新版本时窗口顶部会出现**全宽更新横幅**（切换任何页签都可见）；点「立即更新」直接进入下载/重启更新流程。
 - **安全加固**：本地设置先校验后落盘；闸门探测合并同配置的并发请求，重置或换端口后丢弃旧结果；拉起浏览器前再次核实授权、内核与本地 PAC；日志中的接入令牌脱敏；设置窗口启用渲染沙箱并收紧脚本策略与 IPC 来源。
-- **按使用报告修复（beta.20）**：autoKill 对无法结束的进程改为指数退避（5s → 10s → … → 5min，成功后清零）；gate 探测源被限流（429）后冷却 2 分钟并不再被反复请求，gate 失败重试从 20s 起指数退避；重装接入密钥时 17899 端口的瞬态占用增加短暂宽限。
+- **按使用报告修复**：autoKill 对无法结束的进程改为指数退避（5s → 10s → … → 5min，成功后清零）；gate 探测源被限流（429）后冷却 2 分钟并不再被反复请求，gate 失败重试从 20s 起指数退避；重装接入密钥时 17899 端口的瞬态占用增加短暂宽限。
 - **授权与节点自动同步**：本机指纹 + 接入密钥授权；支持 **每次启动、每 1 小时定时及手动刷新**（「授权」页按钮 / 托盘菜单）自动从服务端拉取最新双节点（`Hysteria2 + VLESS/WS`）与续期，经本地验签、过期与指纹校验后无感生效。
 - **退出联动与托盘常驻**：点击窗口右上角 `×` 仅隐藏窗口，托盘、内核、浏览器与已启动的 AI 软件继续后台运行；右键托盘选择「退出（同时关闭浏览器和 AI 软件）」会先关闭隔离浏览器及受管 AI 软件，再停止内核与 PAC 服务，避免退出瞬间直连泄漏。
 - **启动与系统集成（位于总览首页）**：提供「开机自动启动（静默驻留托盘）」开关和「一键添加桌面快捷方式」（经闸门后再打开隔离浏览器）；支持应用图标、任务栏 AppUserModelID 与快捷方式自动刷新。

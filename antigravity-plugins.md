@@ -1,6 +1,6 @@
 # Antigravity 插件与自定义启动参数
 
-> 适用于 AI URL Router `0.2.1-beta.20` 及之后的版本。
+> 适用于 AI URL Router `0.2.1-beta.21` 及之后的版本。
 
 从「总览 → 桌面软件 → 启动 Antigravity」启动时，AI URL Router 会给 Antigravity：
 
@@ -11,6 +11,18 @@
 
 用 VS Code 扩展市场装进 Antigravity 的普通扩展（语言包、LSP、主题等）跟随 Antigravity
 进程，**不需要**下面这份配置。只有需要**额外命令行开关或环境变量**的插件才需要自定义。
+
+## UI 入口
+
+「总览 → 桌面软件 → 启动 Antigravity」下方有一行 **Antigravity 插件扩展（CDP 调试端口）**：
+
+- 开关默认开启：启动 Antigravity 会带 `--remote-debugging-port=0`（带插件扩展启动，Obsidian Prism 直接用）；
+- 关掉开关：启动时不带该参数（等价于 `noCdp: true`，Prism 等 CDP 插件会失效）；
+- **插件扩展说明**：打开这份文档；
+- **编辑扩展配置**：打开 `data\antigravity-launch.json`（没有会自动创建模板），填 `extraArgs` / `extraEnv` 保存即可。
+
+如果系统环境变量里设了 `ANTIGRAVITY_NO_CDP=1`，它会强制关闭 CDP：开关显示「已关闭（环境变量）」且无法打开；去掉该环境变量后由开关控制。
+
 
 ## 自定义：`data\antigravity-launch.json`
 
@@ -30,7 +42,7 @@
 |---|---|---|
 | `extraArgs` | 字符串数组 | 追加到 Antigravity 命令行的参数（最多 32 个，每个 ≤ 2048 字符）。应用内置的 `--proxy-server=...`、`--remote-debugging-port=0` 会先加上，你的参数排在其后。 |
 | `extraEnv` | 对象（值为字符串） | 追加给 Antigravity 及其子进程的环境变量（最多 32 个，值 ≤ 4096 字符）。 |
-| `noCdp` | `true` / `false` | `true` = 不传 `--remote-debugging-port=0`。也可以设环境变量 `ANTIGRAVITY_NO_CDP=1` 后启动本应用，效果相同。关掉后 Obsidian Prism 等依赖 CDP 的插件会失效。 |
+| `noCdp` | `true` / `false` | `true` = 不传 `--remote-debugging-port=0`（与 UI 的 Antigravity 插件扩展开关对应）。也可以设环境变量 `ANTIGRAVITY_NO_CDP=1` 后启动本应用，效果相同。关掉后 Obsidian Prism 等依赖 CDP 的插件会失效。 |
 
 ### 例子
 
