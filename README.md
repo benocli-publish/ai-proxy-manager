@@ -24,6 +24,7 @@
 - **AI 浏览器**：内置独立 Chrome（`AI-Browser.exe`），独立配置与 Cookie，禁用非代理 WebRTC UDP；优雅关闭不弹崩溃恢复提示。
 - **Codex / Antigravity / Gemini 桌面软件**：
   - Codex / Antigravity 从本应用启动会先过闸门，再注入 `--proxy-server` 与代理环境变量（启动前执行新鲜进程扫描）；Codex 通过微软应用商店应用入口（MSIX 别名）并以中等完整性令牌启动，避免管理员模式下的自我脱权丢掉代理环境变量，确保主进程、`NodeService` 与 `codex.exe` 全部走代理且保留包标识与自带更新检查。
+  - **Antigravity 插件参数**：默认带 `--remote-debugging-port=0`，兼容 Obsidian Prism 等通过 CDP 注入界面的插件；其他插件需要的额外启动参数/环境变量写到 `data\antigravity-launch.json`（升级不覆盖）。详见 [antigravity-plugins.md](antigravity-plugins.md)。
   - **Gemini 桌面版（可选，默认关闭）**：需管理员权限并阅读确认风险说明后开启独立进程 TUN 边车（仅绑定 `198.19.250.1/30` 且禁用全局 DNS 劫持，避免与 Clash Fake-IP 网段冲突）配合 `Preferences.proxy` 写入/还原；随应用停止、卸载或崩溃自动关闭 Gemini 防止直连。
   - **AI 软件开机自启管理**：支持检测并一键关闭 Antigravity / Codex / Gemini 的开机自启。
 - **自动清杀模式（默认关，可在总览开启）**：
