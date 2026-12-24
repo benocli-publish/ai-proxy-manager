@@ -1,6 +1,6 @@
 # Antigravity 插件与自定义启动参数
 
-> 适用于 AI URL Router `0.2.1-beta.19` 及之后的版本。
+> 适用于 AI URL Router `0.2.1-beta.20` 及之后的版本。
 
 从「总览 → 桌面软件 → 启动 Antigravity」启动时，AI URL Router 会给 Antigravity：
 
